@@ -1,10 +1,11 @@
 ---
 import { pad } from '../lib/data.js';
 import { img } from '../lib/img.js';
-const { p, u } = Astro.props;
+import { t } from '../i18n/ui.js';
+const { p, u, lang = 'en' } = Astro.props; const W = t(lang).work;
 ---
 <section class="chp" id="built">
-  <div class="block__head reveal"><div><h2 class="h2">{p.chaptersTitle || 'What I built'}</h2><p class="mono muted">({pad(p.chapters.length)}) directions</p></div></div>
+  <div class="block__head reveal"><div><h2 class="h2">{p.chaptersTitle || W.built}</h2><p class="mono muted">({pad(p.chapters.length)}) {W.directions}</p></div></div>
   {p.chapters.map((c, i) => (
     <article class={`ch__it ${c.kind === 'names' ? 'ch__it--names' : ''}`}>
       <div class="ch__top">

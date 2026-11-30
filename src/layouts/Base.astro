@@ -4,24 +4,38 @@ import '@fontsource/inter-tight/latin-500.css';
 import '@fontsource/inter-tight/latin-600.css';
 import '@fontsource/inter-tight/latin-700.css';
 import '@fontsource/inter-tight/latin-800.css';
+import '@fontsource/inter-tight/cyrillic-400.css';
+import '@fontsource/inter-tight/cyrillic-500.css';
+import '@fontsource/inter-tight/cyrillic-600.css';
+import '@fontsource/inter-tight/cyrillic-700.css';
+import '@fontsource/inter-tight/cyrillic-800.css';
+import '@fontsource/cormorant-garamond/cyrillic-500-italic.css';
+import '@fontsource/ibm-plex-mono/cyrillic-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/fragment-mono/latin-400.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import ToTop from '../components/ToTop.astro';
 import Icon from '../components/Icon.astro';
-import { site, rel } from '../lib/data.js';
-const { title = site.name, depth = 0, page = '' } = Astro.props;
-const u = rel(depth);
-const nav = [['Projects', 'index.html#projects', 'projects'], ['AI content', 'ai-content.html', 'ai'], ['Services', 'services.html', 'services'], ['About', 'about.html', 'about'], ['Contacts', '#contacts', 'contacts']];
+import { getData, rel, link } from '../lib/data.js';
+import { t } from '../i18n/ui.js';
+const { lang = 'en', depth = 0, page = '', path = 'index.html' } = Astro.props;
+const { site } = getData(lang); const T = t(lang);
+const title = Astro.props.title || site.name;
+const u = rel(depth); const go = link(depth, lang);
+const nav = [[T.nav.projects, 'index.html#projects', 'projects'], [T.nav.ai, 'ai-content.html', 'ai'], [T.nav.services, 'services.html', 'services'], [T.nav.about, 'about.html', 'about'], [T.nav.contacts, '#contacts', 'contacts']];
+// the same page in the other language
+const alt = { en: u(path), ru: u('ru/' + path) };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={T.htmlLang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={site.tagline} />
+  <link rel="alternate" hreflang="en" href={alt.en} />
+  <link rel="alternate" hreflang="ru" href={alt.ru} />
   <script is:inline>
     (function () {
       try { history.scrollRestoration = 'manual'; } catch (e) {}
@@ -38,22 +52,27 @@ const nav = [['Projects', 'index.html#projects', 'projects'], ['AI content', 'ai
 </head>
 <body data-page={page}>
   <header class="nav" data-load>
-    <a class="nav__logo" href={u('index.html')}>{site.name}</a>
+    <a class="nav__logo" href={go('index.html')}>{site.name}</a>
     <nav class="nav__links">
-      {nav.map(([l, h, k]) => <a href={h.startsWith('#') ? h : u(h)} class={page === k ? 'is-active' : ''}><span data-text={l}>{l}</span></a>)}
+      {nav.map(([l, h, k]) => <a href={h.startsWith('#') ? h : go(h)} class={page === k ? 'is-active' : ''}><span data-text={l}>{l}</span></a>)}
     </nav>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
+    <div class="lang mono" role="group" aria-label={T.langLabel}>
+      <a href={alt.en} hreflang="en" lang="en" class={lang === 'en' ? 'is-on' : ''} aria-current={lang === 'en' ? 'true' : undefined} data-lang="en">EN</a>
+      <a href={alt.ru} hreflang="ru" lang="ru" class={lang === 'ru' ? 'is-on' : ''} aria-current={lang === 'ru' ? 'true' : undefined} data-lang="ru">RU</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>{T.nav.menu}</button>
   </header>
   <div class="menu" id="menu" data-menu aria-hidden="true">
-    <div class="menu__head"><a class="nav__logo" href={u('index.html')}>{site.name}</a><button class="nav__toggle" type="button" data-menu-toggle>Close</button></div>
+    <div class="menu__head"><a class="nav__logo" href={go('index.html')}>{site.name}</a><button class="nav__toggle" type="button" data-menu-toggle>{T.nav.close}</button></div>
     <div class="menu__body">
-      <nav class="menu__links">{nav.map(([l, h], i) => <a href={h.startsWith('#') ? h : u(h)} style={`--i:${i}`} data-menu-link>{l}</a>)}</nav>
+      <nav class="menu__links">{nav.map(([l, h], i) => <a href={h.startsWith('#') ? h : go(h)} style={`--i:${i}`} data-menu-link>{l}</a>)}</nav>
+      <div class="lang lang--menu mono" style="--i:5"><a href={alt.en} hreflang="en" class={lang === 'en' ? 'is-on' : ''} data-lang="en">English</a><a href={alt.ru} hreflang="ru" class={lang === 'ru' ? 'is-on' : ''} data-lang="ru">Русский</a></div>
       <ul class="menu__social">{site.contacts.map((c, i) => <li style={`--i:${i + 5}`}><a href={c.url} target={c.type === 'email' ? undefined : '_blank'} rel="noopener" aria-label={c.label}><span class="menu__ico"><Icon name={c.type} /></span><span>{c.label}</span></a></li>)}</ul>
     </div>
   </div>
   <main id="top"><slot /></main>
-  <Footer depth={depth} />
-  <ToTop />
+  <Footer depth={depth} lang={lang} />
+  <ToTop lang={lang} />
   <script>import '../scripts/main.js';</script>
 </body>
 </html>

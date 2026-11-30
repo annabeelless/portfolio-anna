@@ -1,3 +1,7 @@
-<button class="totop" type="button" aria-label="Back to top" data-totop>
+---
+import { t } from '../i18n/ui.js';
+const { lang = 'en' } = Astro.props;
+---
+<button class="totop" type="button" aria-label={t(lang).toTop} data-totop>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>

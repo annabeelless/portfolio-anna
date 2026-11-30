@@ -1,0 +1,9 @@
+---
+import V from '../../../views/Work.astro';
+import { getData } from '../../../lib/data.js';
+export function getStaticPaths() {
+  const { projects } = getData('ru');
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, others: [...projects.slice(i + 1), ...projects.slice(0, i)].filter((o) => !o.placeholder && (o.feed.length || o.cover)).slice(0, 3) } }));
+}
+---
+<V {...Astro.props} lang="ru" depth={2} />

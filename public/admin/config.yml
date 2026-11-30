@@ -20,7 +20,7 @@ public_folder: /img
 collections:
   # ---------------- PROJECTS ----------------
   - name: projects
-    label: "Проекты"
+    label: "Проекты (EN, основная версия)"
     label_singular: "Проект"
     description: "Карточки проектов на главной и страницы кейсов. Порядок - поле «Порядок». Адрес страницы нового проекта создаётся из названия латиницей."
     folder: src/content/projects
@@ -182,3 +182,95 @@ collections:
               - { name: title, label: "Название", widget: string }
               - { name: text, label: "Описание", widget: text }
               - { name: list, label: "Пункты", widget: list }
+
+  # ---------- RUSSIAN VERSION ----------
+  - name: projects_ru
+    label: "Проекты - русская версия"
+    label_singular: "Проект (RU)"
+    description: "Только тексты на русском. Фото, порядок и цвета берутся из основного проекта с тем же именем файла. Пустое поле = показывается английский текст."
+    folder: src/content/projects-ru
+    extension: json
+    format: json
+    create: false
+    identifier_field: title
+    summary: "{{title}} ({{subtitle}})"
+    fields:
+      - { name: title, label: "Название проекта", widget: string, required: false }
+      - { name: subtitle, label: "Подзаголовок", widget: string, required: false }
+      - { name: category, label: "Категория", widget: string, required: false }
+      - { name: client, label: "Клиент", widget: string, required: false }
+      - { name: position, label: "Должность", widget: string, required: false }
+      - { name: year, label: "Год / период", widget: string, required: false }
+      - { name: industry, label: "Сфера", widget: string, required: false }
+      - { name: services, label: "Услуги", widget: list, required: false }
+      - { name: heroText, label: "Текст в плашке", widget: text, required: false }
+      - { name: heroMeta, label: "Подписи в плашке", widget: list, required: false }
+      - { name: summary, label: "Главный текст", widget: text, required: false }
+      - { name: task, label: "Задача", widget: text, required: false }
+      - { name: role, label: "Моя роль", widget: text, required: false }
+      - { name: approach, label: "Подход", widget: text, required: false }
+      - name: stats
+        label: "Подписи к большим цифрам (по порядку)"
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { name: label, label: "Подпись", widget: string }
+      - { name: scopeTitle, label: "Заголовок блока обязанностей", widget: string, required: false }
+      - { name: scope, label: "Обязанности (Название - описание)", widget: list, required: false }
+      - { name: chaptersTitle, label: "Заголовок блока направлений", widget: string, required: false }
+      - name: chapters
+        label: "Направления (по порядку, фото берутся из основного проекта)"
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { name: title, label: "Название", widget: string, required: false }
+          - { name: text, label: "Текст", widget: text, required: false }
+          - { name: items, label: "Метки или партнёры", widget: list, required: false }
+      - { name: videosTitle, label: "Заголовок блока видео", widget: string, required: false }
+      - { name: extrasTitle, label: "Заголовок доп. блока", widget: string, required: false }
+      - { name: results, label: "Результаты", widget: text, required: false }
+      - name: testimonial
+        label: "Отзыв"
+        widget: object
+        required: false
+        fields:
+          - { name: text, label: "Текст", widget: text, required: false }
+          - { name: name, label: "Имя", widget: string, required: false }
+          - { name: position, label: "Должность", widget: string, required: false }
+
+  - name: settings_ru
+    label: "Настройки сайта - русская версия"
+    files:
+      - name: site_ru
+        label: "Главный экран, обо мне (RU)"
+        file: src/data/site.ru.json
+        format: json
+        fields:
+          - { name: disciplines, label: "Строка направлений", widget: string, required: false }
+          - { name: tagline, label: "Подзаголовок на главной", widget: text, required: false }
+          - { name: aboutLead, label: "Обо мне: крупный текст", widget: text, required: false }
+          - { name: aboutBody, label: "Обо мне: абзацы", widget: list, required: false, field: { name: text, label: "Абзац", widget: text } }
+          - name: experience
+            label: "Опыт (по порядку)"
+            widget: list
+            required: false
+            fields:
+              - { name: company, label: "Компания", widget: string, required: false }
+              - { name: role, label: "Роль", widget: string, required: false }
+      - name: services_ru
+        label: "Услуги (RU)"
+        file: src/data/services.ru.json
+        format: json
+        fields:
+          - { name: intro, label: "Вступление", widget: text, required: false }
+          - name: items
+            label: "Услуги (по порядку)"
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Название", widget: string, required: false }
+              - { name: text, label: "Описание", widget: text, required: false }
+              - { name: list, label: "Пункты", widget: list, required: false }

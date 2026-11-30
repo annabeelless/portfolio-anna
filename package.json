@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/thumbs.mjs && astro build",
+    "build": "node scripts/thumbs.mjs && astro build && node scripts/post.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.8",
     "@fontsource/fragment-mono": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
     "@fontsource/instrument-serif": "^5.3.0",
     "@fontsource/inter-tight": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",

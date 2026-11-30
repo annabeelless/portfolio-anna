@@ -1,7 +1,7 @@
 /* A.B.MARKETING - dark editorial portfolio. Grid: full-bleed type, 20px gutters, mono labels in [brackets] */
 :root{
   --bg:#0b0b0b; --fg:#f2f0ec; --muted:#77736d; --line:#252423; --soft:#151514; --card:#1a1a19;
-  --sans:"Inter Tight",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"Fragment Mono",ui-monospace,monospace;
+  --sans:"Inter Tight",system-ui,sans-serif; --serif:"Instrument Serif","Cormorant Garamond",Georgia,serif; --mono:"Fragment Mono","IBM Plex Mono",ui-monospace,monospace;
   --pad:clamp(16px,1.4vw,24px); --ease:cubic-bezier(.22,.8,.12,1); color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -864,3 +864,22 @@ html.is-loaded .case__side img{transform:scale(1)}
   .lightbox.is-zoom.is-grabbing img,.lightbox.is-grabbing{cursor:grabbing}
 }
 .lightbox.is-grabbing img{transition:none!important}
+
+/* language switch */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.16);border-radius:99px;font-size:11px;letter-spacing:.08em;background:rgba(14,14,13,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang a{padding:6px 10px;border-radius:99px;color:#a9a59e;transition:background .35s var(--ease),color .35s var(--ease)}
+.lang a:hover{color:var(--fg)}
+.lang a.is-on{background:var(--fg);color:var(--bg)}
+.nav .lang{margin-left:clamp(10px,1.4vw,22px)}
+.lang--menu{display:none}
+@media (max-width:860px){
+  .nav .lang{margin-left:auto;margin-right:10px}
+  .lang--menu{display:inline-flex;margin-top:26px;font-size:13px;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease) calc(var(--i)*.06s + .1s),transform .6s var(--ease) calc(var(--i)*.06s + .1s)}
+  .lang--menu a{padding:9px 16px}
+  .menu-open .lang--menu{opacity:1;transform:none}
+}
+/* Cyrillic headings: the serif accent font is wider, keep it in proportion */
+:lang(ru) em{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+/* long Russian labels never push the page wider on phones */
+@media (max-width:860px){.block__head{flex-wrap:wrap;min-width:0}.block__head>*{min-width:0;max-width:100%}.block__head .mono{white-space:normal}}
+@media (max-width:860px){.lang--menu{justify-self:start;align-self:flex-start;width:max-content}}

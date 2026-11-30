@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import IndexRow from '../components/IndexRow.astro';
+import { getData, rel, link, pad } from '../lib/data.js';
+import { t } from '../i18n/ui.js';
+const { lang = 'en', depth = 0 } = Astro.props;
+const { site, services, projects } = getData(lang); const T = t(lang);
+const u = rel(depth); const go = link(depth, lang);
+const letters = [...site.name];
+---
+<Base title={site.name} lang={lang} depth={depth} path="index.html">
+  <canvas class="ribbon" data-ribbon aria-hidden="true"></canvas>
+  <section class="hero">
+    <h1 class="hero__mark" aria-label={site.name} data-fit>
+      {letters.map((l, i) => <span class="ch" style={`--i:${i}`} aria-hidden="true">{l}</span>)}
+    </h1>
+    <div class="hero__sub" data-echo aria-label={site.disciplines}>
+      {[0, 1, 2, 3, 4].map((k) => <span class="hero__subline" style={`--k:${k}`} aria-hidden={k ? 'true' : undefined}>{site.disciplines}</span>)}
+    </div>
+    <p class="hero__lead" data-load style="--d:.9s">{site.tagline}</p>
+  </section>
+
+  <section id="projects" class="ix" data-stack>
+    <div class="ix__head">
+      <div><h2 class="h2 reveal">{T.home.projects} <sup class="mono muted">({pad(projects.length)})</sup></h2><p class="mono muted reveal">{T.home.projectsSub}</p></div>
+    </div>
+    <div class="projects__empty" data-empty hidden>
+      <div class="projects__emptybox">
+        <span class="mono muted">[ <span data-empty-cat>Web</span> ]</span>
+        <p class="projects__emptytitle" set:html={T.home.emptyTitle} />
+        <span class="loader" aria-hidden="true"><i></i></span>
+        <span class="mono muted">{T.home.emptyText}</span>
+      </div>
+    </div>
+    <ul class="ix__list" data-ix>
+      {projects.map((p, i) => <IndexRow p={p} n={i + 1} depth={depth} lang={lang} />)}
+    </ul>
+    <div class="ix__float" aria-hidden="true"><img alt="" /></div>
+  </section>
+
+  <section class="svc">
+    <div class="svc__head"><div><h2 class="h2 reveal">{T.home.services}</h2><p class="mono muted reveal">{T.home.servicesSub}</p></div><a class="filter filter--link reveal" href={go('services.html')}>{T.home.allServices}</a></div>
+    <ul class="svc__list">
+      {services.items.map((s, i) => (
+        <li style={`--i:${i}`}><a href={go('services.html')}><span class="mono muted">({pad(i + 1)})</span><span class="svc__name">{s.title}</span><span class="svc__text">{s.text}</span></a></li>))}
+    </ul>
+  </section>
+</Base>
