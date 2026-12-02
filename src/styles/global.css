@@ -1,4 +1,4 @@
-/* A.B.MARKETING - dark editorial portfolio. Grid: full-bleed type, 20px gutters, mono labels in [brackets] */
+/* annabé - dark editorial portfolio. Grid: full-bleed type, 20px gutters, mono labels in [brackets] */
 :root{
   --bg:#0b0b0b; --fg:#f2f0ec; --muted:#77736d; --line:#252423; --soft:#151514; --card:#1a1a19;
   --sans:"Inter Tight",system-ui,sans-serif; --serif:"Instrument Serif","Cormorant Garamond",Georgia,serif; --mono:"Fragment Mono","IBM Plex Mono",ui-monospace,monospace;
@@ -888,3 +888,5 @@ html.is-loaded .case__side img{transform:scale(1)}
 .ch__vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ch__vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#f2f0ec;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent);pointer-events:none}
 .ch__vid:hover .vid__play{transform:scale(1.08)}
+/* annabé: room for the accent over É in the big wordmark */
+.hero__mark{padding-top:.2em;margin-top:-.06em}

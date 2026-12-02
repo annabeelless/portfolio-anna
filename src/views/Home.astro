@@ -6,12 +6,12 @@ import { t } from '../i18n/ui.js';
 const { lang = 'en', depth = 0 } = Astro.props;
 const { site, services, projects } = getData(lang); const T = t(lang);
 const u = rel(depth); const go = link(depth, lang);
-const letters = [...site.name];
+const letters = [...site.name.toLocaleUpperCase('en')];
 ---
 <Base title={site.name} lang={lang} depth={depth} path="index.html">
   <canvas class="ribbon" data-ribbon aria-hidden="true"></canvas>
   <section class="hero">
-    <h1 class="hero__mark" aria-label={site.name} data-fit>
+    <h1 class="hero__mark" aria-label={site.name.toLocaleUpperCase('en')} data-fit>
       {letters.map((l, i) => <span class="ch" style={`--i:${i}`} aria-hidden="true">{l}</span>)}
     </h1>
     <div class="hero__sub" data-echo aria-label={site.disciplines}>

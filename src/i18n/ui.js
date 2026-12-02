@@ -13,7 +13,7 @@ const en = {
   },
   soon: 'soon',
   about: {
-    tag: '[ About ]', photo: '[ Your photo ]', place: '(A.B) - based worldwide', title: 'About',
+    tag: '[ About ]', photo: '[ Your photo ]', place: '(annabé) - based worldwide', title: 'About',
     projects: 'Projects', projectsSub: 'Brands I have worked with', allProjects: 'All projects →',
     whatIDo: 'What I do', servicesN: 'Services', clients: 'Clients', clientsSub: 'Brands I have worked with', logo: '[ logo ]',
   },
@@ -61,7 +61,7 @@ const ru = {
   },
   soon: 'скоро',
   about: {
-    tag: '[ Обо мне ]', photo: '[ Ваше фото ]', place: '(A.B) - работаю по всему миру', title: 'Обо мне',
+    tag: '[ Обо мне ]', photo: '[ Ваше фото ]', place: '(annabé) - работаю по всему миру', title: 'Обо мне',
     projects: 'Проекты', projectsSub: 'Бренды, с которыми я работала', allProjects: 'Все проекты →',
     whatIDo: 'Что я делаю', servicesN: 'Услуги', clients: 'Клиенты', clientsSub: 'Бренды, с которыми я работала', logo: '[ логотип ]',
   },
