@@ -17,7 +17,13 @@ const { p, u, lang = 'en' } = Astro.props; const W = t(lang).work;
         </div>
       </div>
       {c.kind === 'names' && <ul class="ch__names">{c.items.map((x, k) => <li class="reveal" style={`--i:${k % 4}`}>{x}</li>)}</ul>}
-      {c.images?.length > 0 && <div class="stories strip ch__row" data-drag>{c.images.map((src, k) => { const m = img(src, u); return <figure class="story strip__item ch__img reveal" style={`--i:${k};${m.ratio ? `aspect-ratio:${m.ratio}` : ''}`}><img src={m.src} data-full={m.full} width={m.w} height={m.h} alt={`${p.title} - ${c.title} ${k + 1}`} loading={k < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" data-zoom /></figure>; })}</div>}
+      {(c.images?.length > 0 || c.videos?.length > 0) && <div class="stories strip ch__row" data-drag>{(c.videos || []).map((v, k) => (
+        <figure class="story strip__item ch__img ch__vid reveal" style={`--i:${k};aspect-ratio:${(v.ratio || '9:16').replace(':', ' / ')}`} data-video={u(v.src)}>
+          <video src={u(v.src)} poster={v.poster ? u(v.poster) : undefined} muted playsinline loop preload="metadata"></video>
+          <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          {v.title && <figcaption class="mono">{v.title}</figcaption>}
+        </figure>
+      ))}{(c.images || []).map((src, k) => { const m = img(src, u); return <figure class="story strip__item ch__img reveal" style={`--i:${k};${m.ratio ? `aspect-ratio:${m.ratio}` : ''}`}><img src={m.src} data-full={m.full} width={m.w} height={m.h} alt={`${p.title} - ${c.title} ${k + 1}`} loading={k < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" data-zoom /></figure>; })}</div>}
     </article>
   ))}
 </section>

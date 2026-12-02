@@ -80,7 +80,7 @@ const blocks = [['feed', W.feed, p.feed, '4:5'], ['stories', W.stories, p.storie
   )}
 
 
-  {(p.videos?.length > 0 || p.slug === 'hello') && <Videos p={p} u={u} lang={lang} />}
+  {p.videos?.length > 0 && <Videos p={p} u={u} lang={lang} />}
 
   {p.slug === 'hello' && <HelloAds u={u} lang={lang} />}
 

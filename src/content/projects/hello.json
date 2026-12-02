@@ -209,14 +209,23 @@
       ]
     },
     {
-      "title": "On camera",
-      "text": "I star in the company's talking-head and cinematic videos, and make animated shorts with the mascot.",
+      "title": "Videos",
+      "text": "Videos where I'm on camera - talking-head and acting roles in the company's cinematic clips - and AI videos: mascot cartoons and AI-generated clips.",
       "items": [
         "Talking-head videos",
-        "Cinematic videos",
+        "Acting",
+        "AI videos",
         "Mascot cartoons"
       ],
-      "images": []
+      "images": [],
+      "videos": [
+        {
+          "title": "Winter discounts - talking head",
+          "src": "/video/hello/winter-discounts.mp4",
+          "poster": "/video/hello/winter-discounts-cover.webp",
+          "ratio": "9:16"
+        }
+      ]
     },
     {
       "title": "Awards",
@@ -235,14 +244,6 @@
       ]
     }
   ],
-  "videos": [
-    {
-      "title": "Winter discounts - talking head",
-      "src": "/video/hello/winter-discounts.mp4",
-      "poster": "/video/hello/winter-discounts-cover.webp",
-      "ratio": "9:16"
-    }
-  ],
   "heroText": "Brand, identity, signature car wrap, 3D mascot, collaborations, events and performance ads - built in-house for a carsharing service in Warsaw.",
   "heroMeta": [
     "Branding - SMM - Ads",
@@ -253,5 +254,6 @@
   "wideImage": "/img/hello/hello-hero-wide2.webp",
   "position": "Head of Marketing",
   "scopeTitle": "Everything I ran as Head of Marketing",
-  "scopeTop": true
+  "scopeTop": true,
+  "videos": []
 }

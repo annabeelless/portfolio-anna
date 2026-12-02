@@ -95,6 +95,16 @@ collections:
           - { name: items, label: "Метки или названия партнёров", widget: list, required: false }
           - { name: kind, label: "Вид", widget: select, required: false, options: [{ label: "Метки + фото", value: "" }, { label: "Крупные названия (партнёры)", value: "names" }] }
           - { name: images, label: "Фото", widget: list, required: false, field: { name: image, label: "Фото", widget: image } }
+          - name: videos
+            label: "Видео в этом блоке (MP4, лучше до 20 МБ)"
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Подпись", widget: string, required: false }
+              - { name: src, label: "Файл видео (MP4)", widget: file }
+              - { name: poster, label: "Обложка", widget: image, required: false }
+              - { name: ratio, label: "Формат", widget: select, options: ["9:16", "16:9"], default: "9:16" }
 
       # --- Videos ---
       - { name: videosTitle, label: "Заголовок блока видео", widget: string, required: false }
@@ -228,6 +238,12 @@ collections:
           - { name: title, label: "Название", widget: string, required: false }
           - { name: text, label: "Текст", widget: text, required: false }
           - { name: items, label: "Метки или партнёры", widget: list, required: false }
+          - name: videos
+            label: "Подписи к видео (по порядку)"
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: "Подпись", widget: string, required: false }
       - { name: videosTitle, label: "Заголовок блока видео", widget: string, required: false }
       - name: videos
         label: "Подписи к видео (по порядку, сами файлы берутся из основного проекта)"
