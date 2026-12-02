@@ -229,6 +229,13 @@ collections:
           - { name: text, label: "Текст", widget: text, required: false }
           - { name: items, label: "Метки или партнёры", widget: list, required: false }
       - { name: videosTitle, label: "Заголовок блока видео", widget: string, required: false }
+      - name: videos
+        label: "Подписи к видео (по порядку, сами файлы берутся из основного проекта)"
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { name: title, label: "Подпись", widget: string }
       - { name: extrasTitle, label: "Заголовок доп. блока", widget: string, required: false }
       - { name: results, label: "Результаты", widget: text, required: false }
       - name: testimonial
