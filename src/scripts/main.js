@@ -459,6 +459,8 @@ if (matchMedia('(hover: hover)').matches) {
   document.querySelectorAll('[data-video] video').forEach((v) => {
     const f = v.parentElement;
     f.addEventListener('mouseenter', () => v.play().catch(() => {}));
-    f.addEventListener('mouseleave', () => { v.pause(); });
+    // back to the cover frame, not the paused moment
+    f.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; v.load(); });
+    f.addEventListener('click', () => { v.pause(); v.currentTime = 0; v.load(); });
   });
 }
