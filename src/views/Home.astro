@@ -11,11 +11,13 @@ const letters = [...site.name.toLocaleUpperCase('en')];
 <Base title={site.name} lang={lang} depth={depth} path="index.html">
   <canvas class="ribbon" data-ribbon aria-hidden="true"></canvas>
   <section class="hero">
+    <div class="hero__brand">
     <h1 class="hero__mark" aria-label={site.name.toLocaleUpperCase('en')} data-fit>
       {letters.map((l, i) => <span class="ch" style={`--i:${i}`} aria-hidden="true">{l}</span>)}
     </h1>
     <div class="hero__sub" data-echo aria-label={site.disciplines}>
       {[0, 1, 2, 3, 4].map((k) => <span class="hero__subline" style={`--k:${k}`} aria-hidden={k ? 'true' : undefined}>{site.disciplines}</span>)}
+    </div>
     </div>
     <p class="hero__lead" data-load style="--d:.9s">{site.tagline}</p>
   </section>

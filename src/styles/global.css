@@ -890,3 +890,6 @@ html.is-loaded .case__side img{transform:scale(1)}
 .ch__vid:hover .vid__play{transform:scale(1.08)}
 /* annabé: room for the accent over É in the big wordmark */
 .hero__mark{padding-top:.2em;margin-top:-.06em}
+.hero__brand{width:clamp(560px,64%,1500px);max-width:100%}
+@media (max-width:700px){.hero__brand{width:100%}}
+@media (min-width:701px){.hero__brand .hero__sub{font-size:clamp(16px,2.1vw,40px)}}
