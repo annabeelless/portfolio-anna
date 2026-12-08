@@ -7,7 +7,7 @@ const pool = [...(p.panelImages || []), ...p.feed, ...p.ads, p.cover].filter((v)
 const Tag = soon ? 'div' : 'a';
 ---
 <li class={`ix__item ${soon ? 'is-soon' : ''}`} data-tags={p.tags.join(',')}>
-  <Tag class="ix__row" href={soon ? undefined : go(`work/${p.slug}.html`)} data-imgs={soon ? undefined : JSON.stringify(pool)}>
+  <Tag class="ix__row" href={soon ? undefined : go(p.href || `work/${p.slug}.html`)} data-imgs={soon ? undefined : JSON.stringify(pool)}>
     <span class="ix__n mono">({pad(n)})</span>
     <span class="ix__name">{p.title}</span>
     <span class="ix__meta"><span class="ix__sub">{p.subtitle}</span><span class="ix__tags mono">{p.category}</span></span>

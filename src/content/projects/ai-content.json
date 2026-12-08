@@ -1,12 +1,12 @@
 {
   "featured": false,
-  "placeholder": true,
+  "placeholder": false,
   "year": "",
   "client": "",
   "services": [],
   "accent": "#f2f0ec",
   "dark": true,
-  "cover": "",
+  "cover": "/img/ai/verelle/verelle-06-portrait.webp",
   "task": "[Task: to be filled in the admin]",
   "role": "[Role: to be filled in the admin]",
   "approach": "[Approach: to be filled in the admin]",
@@ -25,12 +25,20 @@
     "position": "Position, Company"
   },
   "title": "AI content",
-  "subtitle": "Visuals and video",
+  "subtitle": "AI photoshoots and campaigns",
   "tags": [
     "AI"
   ],
   "category": "AI",
   "industry": "AI production",
   "order": 5,
-  "summary": "AI content case is coming soon."
+  "summary": "AI content case is coming soon.",
+  "href": "ai-content.html",
+  "panelImages": [
+    "/img/ai/verelle/verelle-08-blazer.webp",
+    "/img/ai/verelle/verelle-02-pendant-stone.webp",
+    "/img/ai/verelle/verelle-03-ear-stud.webp",
+    "/img/ai/verelle/verelle-05-hand-ring.webp",
+    "/img/ai/verelle/verelle-01-earrings-card.webp"
+  ]
 }
