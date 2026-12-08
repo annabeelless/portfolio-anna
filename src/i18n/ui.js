@@ -23,6 +23,8 @@ const en = {
     lead: 'Visuals, 3D objects and video made with AI for brands and campaigns.',
     emptyTag: '[ First AI works are being added ]',
     emptyText: 'This page fills itself from the admin: upload a visual or a video, pick the project, and it appears here.',
+    works: 'Shoots', worksSub: 'AI photoshoots and brand campaigns', open: 'Open case', soon: 'In production',
+    upcoming: ['Cosmetics', 'Fashion', 'AI model', 'Portrait'], back: 'All AI content', caseTag: 'AI case', frames: 'frames',
   },
   work: {
     task: 'Task', role: 'My role', approach: 'Approach', feed: 'Feed', stories: 'Stories', ads: 'Ad creatives',
@@ -71,6 +73,8 @@ const ru = {
     lead: 'Визуалы, 3D-объекты и видео, созданные с помощью AI для брендов и кампаний.',
     emptyTag: '[ Первые AI-работы уже добавляются ]',
     emptyText: 'Эта страница заполняется из админки: загрузите визуал или видео, выберите проект - и работа появится здесь.',
+    works: 'Съёмки', worksSub: 'AI-фотосессии и кампании брендов', open: 'Открыть кейс', soon: 'В работе',
+    upcoming: ['Косметика', 'Одежда', 'AI-модель', 'Портрет'], back: 'Весь AI-контент', caseTag: 'AI-кейс', frames: 'кадров',
   },
   work: {
     task: 'Задача', role: 'Моя роль', approach: 'Подход', feed: 'Лента', stories: 'Сторис', ads: 'Рекламные креативы',

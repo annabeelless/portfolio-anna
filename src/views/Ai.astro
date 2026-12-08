@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getData, rel, link, pad } from '../lib/data.js';
+import { img } from '../lib/img.js';
 import { t } from '../i18n/ui.js';
 const { lang = 'en', depth = 0 } = Astro.props;
-const { site, services, projects } = getData(lang); const T = t(lang);
+const { site, ai } = getData(lang); const T = t(lang);
 const u = rel(depth); const go = link(depth, lang);
 const X = T.ai;
 ---
@@ -13,8 +14,26 @@ const X = T.ai;
     <h1 class="pagehead__title" data-load style="--d:.12s" set:html={X.title} />
     <p class="pagehead__lead" data-load style="--d:.24s">{X.lead}</p>
   </section>
-  <section class="empty reveal">
-    <span class="mono muted">{X.emptyTag}</span>
-    <p>{X.emptyText}</p>
+  <section class="block aig">
+    <div class="block__head reveal"><h2 class="h2">{X.works}</h2><p class="mono muted">({pad(ai.length)}) {X.worksSub}</p></div>
+    <div class="aig__grid">
+      {ai.map((c, i) => { const p = img(c.cover, u); return (
+        <a class="aig__card reveal" style={`--i:${i}`} href={go(`ai/${c.slug}.html`)}>
+          <span class="aig__img"><img src={p.src} width={p.w} height={p.h} alt={`${c.title} - ${c.subtitle}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" /></span>
+          <span class="aig__meta">
+            <span class="mono muted">({pad(i + 1)}) {c.category} - {c.year}</span>
+            <span class="aig__t">{c.title}</span>
+            <span class="aig__s"><em>{c.subtitle}</em></span>
+            <span class="mono aig__go">{X.open} →</span>
+          </span>
+        </a>
+      ); })}
+      {X.upcoming.map((n, i) => (
+        <div class="aig__card aig__card--soon reveal" style={`--i:${i + ai.length}`}>
+          <span class="aig__img aig__img--soon"><span class="mono muted">[ {X.soon} ]</span></span>
+          <span class="aig__meta"><span class="mono muted">({pad(ai.length + i + 1)})</span><span class="aig__t">{n}</span></span>
+        </div>
+      ))}
+    </div>
   </section>
 </Base>

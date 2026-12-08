@@ -1,0 +1,114 @@
+{
+  "title": "VERELLE",
+  "subtitle": "Fine jewelry - AI campaign",
+  "category": "AI photoshoot",
+  "year": "2026",
+  "order": 1,
+  "cover": "/img/ai/verelle/verelle-06-portrait.webp",
+  "hero": "/img/ai/verelle/verelle-08-blazer.webp",
+  "meta": [
+    {
+      "label": "Brand",
+      "value": "VERELLE - a fictional fine jewelry house"
+    },
+    {
+      "label": "Format",
+      "value": "AI campaign - 9 frames"
+    },
+    {
+      "label": "My role",
+      "value": "Brand concept, art direction, AI production"
+    },
+    {
+      "label": "Tools",
+      "value": "Higgsfield - Recraft V4.1, Seedream 5.5"
+    }
+  ],
+  "statement": "One beam of light in a dark room - and one stone that catches it.",
+  "concept": "VERELLE is a fine jewelry house I invented for this case: thin 18k gold, one round brilliant, nothing extra. The whole campaign rests on a single idea - a narrow shaft of warm light that finds the jewel in the dark. Macro, portrait and still life share the same light, palette and film grain, so nine frames read as one shoot.",
+  "paletteTitle": "Palette",
+  "palette": [
+    {
+      "name": "Night",
+      "hex": "#0b0b0b"
+    },
+    {
+      "name": "Espresso",
+      "hex": "#1d1612"
+    },
+    {
+      "name": "Warm beam",
+      "hex": "#d9b27a"
+    },
+    {
+      "name": "18k gold",
+      "hex": "#c49a52"
+    },
+    {
+      "name": "Diamond",
+      "hex": "#efece6"
+    }
+  ],
+  "collectionTitle": "The collection",
+  "collectionSub": "Three essentials, one stone",
+  "collection": [
+    {
+      "name": "Solitaire studs",
+      "spec": "18k yellow gold - round brilliant - four prongs",
+      "image": "/img/ai/verelle/verelle-01-earrings-card.webp"
+    },
+    {
+      "name": "Solitaire pendant",
+      "spec": "Fine cable chain - one round brilliant",
+      "image": "/img/ai/verelle/verelle-02-pendant-stone.webp"
+    },
+    {
+      "name": "Bezel band",
+      "spec": "1.5 mm band - flush-set diamond",
+      "image": "/img/ai/verelle/verelle-05-hand-ring.webp"
+    }
+  ],
+  "galleryTitle": "Campaign",
+  "gallerySub": "Close-ups to medium shots",
+  "gallery": [
+    "/img/ai/verelle/verelle-03-ear-stud.webp",
+    "/img/ai/verelle/verelle-04-neck-pendant.webp",
+    "/img/ai/verelle/verelle-06-portrait.webp",
+    "/img/ai/verelle/verelle-07-back.webp",
+    "/img/ai/verelle/verelle-09-floor.webp"
+  ],
+  "quote": "Light finds <em>what matters.</em>",
+  "processTitle": "How it was made",
+  "process": [
+    {
+      "title": "Brand and mood",
+      "text": "Name, character and three visual directions tested on trial frames. Dark editorial won."
+    },
+    {
+      "title": "Collection design",
+      "text": "The first sculptural pieces were dropped for a minimal line: three essentials built around one stone."
+    },
+    {
+      "title": "Physics check",
+      "text": "Every frame checked like a real shoot: chains hang under gravity, rings lie flat, studs sit in the lobe, shadows touch the surface."
+    },
+    {
+      "title": "One model, one light",
+      "text": "Faces aligned to a single model and one lighting scheme across macro, portrait and still life."
+    }
+  ],
+  "stats": [
+    {
+      "value": "9",
+      "label": "final frames"
+    },
+    {
+      "value": "70+",
+      "label": "generations"
+    },
+    {
+      "value": "3",
+      "label": "directions tested"
+    }
+  ]
+}

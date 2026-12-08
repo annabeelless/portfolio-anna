@@ -1,0 +1,8 @@
+---
+import V from '../../views/AiCase.astro';
+import { getData } from '../../lib/data.js';
+export function getStaticPaths() {
+  return getData('en').ai.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+---
+<V {...Astro.props} lang="en" depth={1} />

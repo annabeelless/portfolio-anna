@@ -27,9 +27,17 @@ const build = (lang) => Object.entries(mods).map(([p, m]) => {
 }).sort((a, b) => a.order - b.order);
 
 export const projects = build('en');
+// AI content cases: same idea, the Russian file only overrides the texts
+const aiMods = import.meta.glob('../content/ai/*.json', { eager: true });
+const aiModsRu = import.meta.glob('../content/ai-ru/*.json', { eager: true });
+const aiRu = Object.fromEntries(Object.entries(aiModsRu).map(([p, m]) => [slugOf(p), m.default || m]));
+const buildAi = (lang) => Object.entries(aiMods).map(([p, m]) => {
+  const slug = slugOf(p); const en = { slug, ...(m.default || m) };
+  return lang === 'ru' ? merge(en, aiRu[slug]) : en;
+}).sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
 const DATA = {
-  en: { site, services, projects },
-  ru: { site: merge(site, siteRu), services: merge(services, servicesRu), projects: build('ru') },
+  en: { site, services, projects, ai: buildAi('en') },
+  ru: { site: merge(site, siteRu), services: merge(services, servicesRu), projects: build('ru'), ai: buildAi('ru') },
 };
 export const getData = (lang = 'en') => DATA[lang] || DATA.en;
 export { site, services };
