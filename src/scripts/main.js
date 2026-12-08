@@ -404,7 +404,7 @@ if (lb) {
     lb.classList.toggle('is-pull', dy > 6);
   };
   const resetSwipe = () => {
-    [img, vid].forEach((m) => { if (m) { m.style.transition = ''; m.style.transform = ''; } });
+    [img, vid].forEach((m) => { if (m) { m.style.transition = ''; m.style.transform = ''; m.style.opacity = ''; } });
     ghosts.forEach((g) => { g.hidden = true; g.style.transform = ''; g.style.transition = ''; });
     lb.style.transition = ''; lb.style.backgroundColor = ''; lb.classList.remove('is-pull');
   };
@@ -412,8 +412,15 @@ if (lb) {
   const commit = (dir) => {
     busy = true; setX(dir > 0 ? -(innerWidth + GAP) : innerWidth + GAP, true);
     setTimeout(() => {
+      // the incoming neighbour now sits in the centre: keep it there until the real slide has painted, then swap
+      const keep = ghosts[dir > 0 ? 1 : 0]; ghosts[dir > 0 ? 0 : 1].hidden = true;
       opening = true; show(at + dir); opening = false;
-      resetSwipe(); busy = false;
+      const c = cur(); c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = '0';
+      const ready = img.hidden ? new Promise((r) => setTimeout(r, 120)) : (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+      Promise.race([ready, new Promise((r) => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => {
+        c.style.opacity = '';
+        requestAnimationFrame(() => { keep.hidden = true; resetSwipe(); busy = false; });
+      }));
     }, 360);
   };
   let tx = 0, ty = 0, sox = 0, soy = 0, pinch = 0, pz = 1, lastTap = 0, moved = false;

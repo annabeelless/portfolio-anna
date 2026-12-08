@@ -925,3 +925,7 @@ html.is-loaded .case__side img{transform:scale(1)}
 @media (max-width:860px){.lightbox .lb-ghost{max-width:100vw;max-height:78vh;border-radius:0}.lightbox .lb-ghost.is-vid{height:78vh}}
 .lightbox .lightbox__btn,.lightbox .lightbox__count{transition:opacity .25s,background .3s,color .3s}
 .lightbox.is-pull .lightbox__btn,.lightbox.is-pull .lightbox__count{opacity:0}
+/* mobile: the page never pans sideways; only the photo rows do */
+html,body{overflow-x:clip}
+.case__wbg{overflow:hidden}
+[data-drag]{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
