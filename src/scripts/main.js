@@ -281,7 +281,7 @@ if (lb) {
     const isV = !!el.dataset.video;
     if (vid) { vid.pause(); vid.hidden = !isV; }
     img.hidden = isV;
-    if (isV) { vid.src = el.dataset.video; vid.currentTime = 0; vid.muted = false; vid.play().catch(() => {}); }
+    if (isV) { img.getAnimations().forEach((a) => a.cancel()); img.removeAttribute('src'); const pv = el.querySelector('video'); vid.poster = pv?.poster || ''; vid.style.aspectRatio = el.style.aspectRatio || ''; vid.src = el.dataset.video; vid.currentTime = 0; vid.muted = false; vid.play().catch(() => {}); }
     else {
       // show the already-loaded preview at once, then swap in the full-size original
       const thumb = el.currentSrc || el.src, full = el.dataset.full || thumb;

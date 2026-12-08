@@ -916,3 +916,6 @@ html.is-loaded .case__side img{transform:scale(1)}
 @media (hover:none){.rail__btns{display:none}}
 @media (max-width:860px){.rail{gap:12px;margin-top:14px}}
 @media (prefers-reduced-motion:reduce){[data-drag].is-nudge>*{animation:none}}
+.lightbox [hidden]{display:none!important}
+.lightbox__video[style*="aspect-ratio"]{height:84vh;width:auto;object-fit:cover}
+@media (max-width:860px){.lightbox__video[style*="aspect-ratio"]{height:78vh}}
