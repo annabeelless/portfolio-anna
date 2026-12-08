@@ -410,49 +410,52 @@ if (lb) {
   }, { passive: true });
 }
 
-// desktop: horizontal rows of visuals scroll sideways with the page (pinned while you scroll)
-const pins = [];
-function setupPins() {
-  const desk = matchMedia('(min-width: 861px)').matches;
-  document.querySelectorAll('.case [data-drag]').forEach((row) => {
-    let rec = pins.find((p) => p.row === row);
-    if (!desk) { if (rec) { row.style.transform = ''; rec.pin.style.height = ''; rec.pin.classList.remove('is-on'); } return; }
-    if (!rec) {
-      // pin the whole section (title + row) when it fits on screen, otherwise just the row
-      const sec = row.closest('.ch__it, .block');
-      const target = sec && sec.offsetHeight < innerHeight - 120 ? sec : row;
-      const pin = document.createElement('div'); pin.className = 'hpin';
-      const st = document.createElement('div'); st.className = 'hpin__sticky';
-      target.parentNode.insertBefore(pin, target); pin.appendChild(st); st.appendChild(target);
-      rec = { pin, row, st }; pins.push(rec);
-    }
-    const { pin, st } = rec;
-    pin.classList.add('is-on'); row.style.transform = '';
-    const last = row.lastElementChild; if (!last) return;
-    rec.extra = Math.max(0, last.offsetLeft + last.offsetWidth - row.clientWidth + 2);
-    if (rec.extra < 40) { pin.classList.remove('is-on'); pin.style.height = ''; return; }
-    st.style.top = `${Math.max(70, (innerHeight - st.offsetHeight) / 2)}px`;
-    pin.style.height = `${st.offsetHeight + rec.extra}px`;
-  });
-  onPins();
-}
-function onPins() {
-  pins.forEach(({ pin, row, st, extra }) => {
-    if (!pin.classList.contains('is-on') || !extra) { row.style.transform = ''; return; }
-    const top = parseFloat(st.style.top) || 0;
-    const p = Math.min(1, Math.max(0, (top - pin.getBoundingClientRect().top) / extra));
-    row.style.transform = `translate3d(${-p * extra}px,0,0)`;
-  });
-}
-addEventListener('load', setupPins);
-// lazy images change row widths after they load: re-measure
-let pinT = 0; const rePin = () => { clearTimeout(pinT); pinT = setTimeout(setupPins, 120); };
-document.querySelectorAll('.case [data-drag] img, .case [data-drag] video').forEach((m) => { m.addEventListener('load', rePin); m.addEventListener('loadedmetadata', rePin); });
-if ('ResizeObserver' in window) { const ro = new ResizeObserver(rePin); document.querySelectorAll('.case [data-drag]').forEach((r) => ro.observe(r)); }
-addEventListener('resize', setupPins);
-setupPins();
-lenis?.on('scroll', onPins);
-addEventListener('scroll', onPins, { passive: true });
+// horizontal rows: plain swipe/drag (no scroll-jacking) + a rail that shows there is more
+const ru = document.documentElement.lang === 'ru';
+document.querySelectorAll('[data-drag]').forEach((row) => {
+  const items = () => [...row.children];
+  const rail = document.createElement('div'); rail.className = 'rail mono';
+  rail.innerHTML = `<span class="rail__n"><b>01</b> / <i>00</i></span><span class="rail__bar"><span class="rail__thumb"></span></span><span class="rail__hint">${ru ? 'листай' : 'swipe'} →</span><span class="rail__btns"><button type="button" class="rail__btn" data-dir="-1" aria-label="${ru ? 'Назад' : 'Previous'}">←</button><button type="button" class="rail__btn" data-dir="1" aria-label="${ru ? 'Вперёд' : 'Next'}">→</button></span>`;
+  row.after(rail);
+  const nEl = rail.querySelector('b'), tEl = rail.querySelector('i'), thumb = rail.querySelector('.rail__thumb');
+  const [prev, next] = rail.querySelectorAll('.rail__btn');
+  function upd() {
+    const max = row.scrollWidth - row.clientWidth, its = items();
+    const over = max > 8;
+    rail.hidden = !over; row.classList.toggle('has-more', over && row.scrollLeft < max - 8); row.classList.toggle('has-less', over && row.scrollLeft > 8);
+    if (!over) return;
+    const x = row.scrollLeft, rl = row.getBoundingClientRect().left;
+    let i = its.findIndex((it) => it.getBoundingClientRect().right - rl > 40);
+    if (x >= max - 8) i = its.length - 1;
+    nEl.textContent = String(Math.max(1, i + 1)).padStart(2, '0'); tEl.textContent = String(its.length).padStart(2, '0');
+    const f = row.clientWidth / row.scrollWidth;
+    thumb.style.width = `${f * 100}%`; thumb.style.transform = `translateX(${(x / max) * (1 / f - 1) * 100}%)`;
+    prev.disabled = x < 8; next.disabled = x > max - 8;
+    rail.classList.toggle('is-moved', x > 8);
+  }
+  function go(dir) {
+    const rl = row.getBoundingClientRect().left, its = items();
+    let target;
+    if (dir > 0) target = its.find((it) => it.getBoundingClientRect().left - rl > 24) || its[its.length - 1];
+    else target = [...its].reverse().find((it) => it.getBoundingClientRect().left - rl < -24) || its[0];
+    const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    row.scrollTo({ left: Math.max(0, row.scrollLeft + target.getBoundingClientRect().left - rl - pad), behavior: 'smooth' });
+  }
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  row.addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd); addEventListener('load', upd);
+  row.querySelectorAll('img,video').forEach((m) => { m.addEventListener('load', upd); m.addEventListener('loadedmetadata', upd); });
+  upd();
+  // once, when the row first comes into view: a small nudge sideways and back
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      if (row.scrollWidth - row.clientWidth < 40 || row.scrollLeft > 0) return;
+      setTimeout(() => { if (row.scrollLeft > 0) return; row.classList.add('is-nudge'); setTimeout(() => row.classList.remove('is-nudge'), 1300); }, 700);
+    }), { threshold: 0.6 });
+    io.observe(row);
+  }
+});
 
 // video cards: silent preview on hover (desktop)
 if (matchMedia('(hover: hover)').matches) {
