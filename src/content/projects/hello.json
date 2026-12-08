@@ -220,9 +220,45 @@
       "images": [],
       "videos": [
         {
+          "title": "Quick guide - Mercedes-AMG GT",
+          "src": "/video/hello/amg-gt-guide.mp4",
+          "poster": "/video/hello/amg-gt-guide-cover.webp",
+          "ratio": "9:16"
+        },
+        {
+          "title": "Quick guide - Moskvich 412",
+          "src": "/video/hello/moskvich-guide.mp4",
+          "poster": "/video/hello/moskvich-guide-cover.webp",
+          "ratio": "9:16"
+        },
+        {
+          "title": "What a girl likes in Geely Cityray",
+          "src": "/video/hello/cityray-review.mp4",
+          "poster": "/video/hello/cityray-review-cover.webp",
+          "ratio": "9:16"
+        },
+        {
+          "title": "Autumn discounts - duo",
+          "src": "/video/hello/autumn-discounts.mp4",
+          "poster": "/video/hello/autumn-discounts-cover.webp",
+          "ratio": "9:16"
+        },
+        {
           "title": "Winter discounts - talking head",
           "src": "/video/hello/winter-discounts.mp4",
           "poster": "/video/hello/winter-discounts-cover.webp",
+          "ratio": "9:16"
+        },
+        {
+          "title": "Car presentation - talking head",
+          "src": "/video/hello/car-presentation.mp4",
+          "poster": "/video/hello/car-presentation-cover.webp",
+          "ratio": "9:16"
+        },
+        {
+          "title": "Night film - acting",
+          "src": "/video/hello/night-film.mp4",
+          "poster": "/video/hello/night-film-cover.webp",
           "ratio": "9:16"
         }
       ]
