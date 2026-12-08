@@ -415,7 +415,7 @@ const ru = document.documentElement.lang === 'ru';
 document.querySelectorAll('[data-drag]').forEach((row) => {
   const items = () => [...row.children];
   const rail = document.createElement('div'); rail.className = 'rail mono';
-  rail.innerHTML = `<span class="rail__n"><b>01</b> / <i>00</i></span><span class="rail__bar"><span class="rail__thumb"></span></span><span class="rail__hint">${ru ? 'листай' : 'swipe'} →</span><span class="rail__btns"><button type="button" class="rail__btn" data-dir="-1" aria-label="${ru ? 'Назад' : 'Previous'}">←</button><button type="button" class="rail__btn" data-dir="1" aria-label="${ru ? 'Вперёд' : 'Next'}">→</button></span>`;
+  rail.innerHTML = `<span class="rail__n"><b>01</b> / <i>00</i></span><span class="rail__bar"><span class="rail__thumb"></span></span><span class="rail__btns"><button type="button" class="rail__btn" data-dir="-1" aria-label="${ru ? 'Назад' : 'Previous'}">←</button><button type="button" class="rail__btn" data-dir="1" aria-label="${ru ? 'Вперёд' : 'Next'}">→</button></span>`;
   row.after(rail);
   const nEl = rail.querySelector('b'), tEl = rail.querySelector('i'), thumb = rail.querySelector('.rail__thumb');
   const [prev, next] = rail.querySelectorAll('.rail__btn');
@@ -442,6 +442,26 @@ document.querySelectorAll('[data-drag]').forEach((row) => {
     row.scrollTo({ left: Math.max(0, row.scrollLeft + target.getBoundingClientRect().left - rl - pad), behavior: 'smooth' });
   }
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  // the progress bar is a scrubber: drag the thumb (or tap the track) to move the row
+  const bar = rail.querySelector('.rail__bar');
+  let sd = null;
+  const scrub = (cx) => {
+    const r = bar.getBoundingClientRect(), max = row.scrollWidth - row.clientWidth;
+    const f = row.clientWidth / row.scrollWidth, tw = r.width * f;
+    const p = Math.min(1, Math.max(0, (cx - r.left - sd.off) / (r.width - tw)));
+    row.scrollLeft = p * max;
+  };
+  bar.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const tr = thumb.getBoundingClientRect();
+    const on = e.clientX >= tr.left && e.clientX <= tr.right;
+    sd = { off: on ? e.clientX - tr.left : tr.width / 2 };
+    bar.setPointerCapture(e.pointerId); rail.classList.add('is-scrub');
+    row.style.scrollBehavior = 'auto'; scrub(e.clientX);
+  });
+  bar.addEventListener('pointermove', (e) => { if (sd) scrub(e.clientX); });
+  const end = () => { sd = null; rail.classList.remove('is-scrub'); row.style.scrollBehavior = ''; };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
   row.addEventListener('scroll', upd, { passive: true });
   addEventListener('resize', upd); addEventListener('load', upd);
   row.querySelectorAll('img,video').forEach((m) => { m.addEventListener('load', upd); m.addEventListener('loadedmetadata', upd); });

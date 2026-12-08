@@ -903,10 +903,12 @@ html.is-loaded .case__side img{transform:scale(1)}
 .rail{display:flex;align-items:center;gap:18px;margin-top:18px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
 .rail[hidden]{display:none}
 .rail__n{white-space:nowrap}.rail__n b{color:var(--fg);font-weight:400}.rail__n i{font-style:normal}
-.rail__bar{position:relative;flex:1;height:1px;background:var(--line);overflow:hidden}
-.rail__thumb{position:absolute;left:0;top:0;height:100%;background:var(--fg);transition:transform .15s linear}
-.rail__hint{white-space:nowrap;text-transform:uppercase;transition:opacity .4s}
-.rail.is-moved .rail__hint{opacity:0}
+.rail__bar{position:relative;flex:1;height:24px;cursor:grab;touch-action:none}
+.rail__bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.rail__thumb{position:absolute;left:0;top:50%;height:1px;margin-top:-.5px;background:var(--fg);transition:transform .15s linear,height .2s,margin .2s;border-radius:2px}
+.rail__bar:hover .rail__thumb,.rail.is-scrub .rail__thumb{height:3px;margin-top:-1.5px}
+.rail.is-scrub .rail__bar{cursor:grabbing}
+.rail.is-scrub .rail__thumb{transition:height .2s,margin .2s}
 .rail__btns{display:flex;gap:8px}
 .rail__btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:16px;cursor:pointer;transition:background .25s,color .25s,opacity .25s,border-color .25s}
 .rail__btn:hover:not(:disabled){background:var(--fg);color:var(--bg);border-color:var(--fg)}
