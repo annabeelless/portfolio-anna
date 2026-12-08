@@ -313,13 +313,13 @@ if (lb) {
     const go = () => { const t = fromRect(el); if (t) img.animate([{ transform: t, borderRadius: '10px' }, { transform: 'none' }], { duration: 620, easing: EASE }); };
     if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
   };
-  const close = () => {
+  const close = (quick) => {
     if (closing || lb.hidden) return;
     vid?.pause(); resetZ();
     const el = set[at];
     lb.classList.remove('is-open');
-    const done = () => { closing = false; lb.hidden = true; lenis?.start(); };
-    if (calm || img.hidden || !el || !inView(el)) { setTimeout(done, calm ? 0 : 300); return; }
+    const done = () => { closing = false; lb.hidden = true; lenis?.start(); resetSwipe(); };
+    if (quick === true || calm || img.hidden || !el || !inView(el)) { setTimeout(done, calm ? 0 : 300); return; }
     closing = true;
     const t = fromRect(el);
     if (!t) { done(); return; }
@@ -377,23 +377,88 @@ if (lb) {
     if (e.key === 'ArrowRight') show(at + 1);
     if (e.key === 'ArrowLeft') show(at - 1);
   });
-  // touch: swipe to change, double tap to zoom, pinch to zoom, drag to pan when zoomed
+  // touch: gallery-style swipe (the photo follows the finger, neighbours slide in), pull down to close,
+  // double tap to zoom, pinch to zoom, drag to pan when zoomed
+  const ghosts = [0, 1].map(() => { const g = document.createElement('img'); g.className = 'lb-ghost'; g.alt = ''; g.hidden = true; g.draggable = false; lb.appendChild(g); return g; });
+  const cur = () => (img.hidden ? vid : img);
+  const srcOf = (el) => (el.dataset.video ? el.querySelector('video')?.poster || '' : el.currentSrc || el.src);
+  const prepGhost = (g, el) => {
+    const src = el ? srcOf(el) : '';
+    if (!src) { g.hidden = true; return; }
+    g.src = src; g.hidden = false;
+    g.classList.toggle('is-vid', !!el.dataset.video);
+    g.style.aspectRatio = el.dataset.video ? el.style.aspectRatio || '9 / 16' : '';
+  };
+  const GAP = 24, SNAP = 'transform .36s cubic-bezier(.2,.85,.25,1)';
+  const setX = (dx, anim) => {
+    const W = innerWidth + GAP, tr = anim ? SNAP : 'none', c = cur();
+    c.style.transition = tr; c.style.transform = dx ? `translate3d(${dx}px,0,0)` : '';
+    ghosts.forEach((g, i) => { g.style.transition = tr; g.style.transform = `translate(-50%,-50%) translate3d(${dx + (i ? W : -W)}px,0,0)`; });
+  };
+  const setY = (dy, anim) => {
+    const c = cur(), k = Math.max(0, Math.min(1, dy / 520));
+    c.style.transition = anim ? SNAP : 'none';
+    c.style.transform = dy ? `translate3d(0,${dy}px,0) scale(${1 - k * 0.3})` : '';
+    lb.style.transition = anim ? 'background-color .36s' : 'none';
+    lb.style.backgroundColor = dy ? `rgba(8,8,8,${(0.97 * (1 - k * 0.9)).toFixed(3)})` : '';
+    lb.classList.toggle('is-pull', dy > 6);
+  };
+  const resetSwipe = () => {
+    [img, vid].forEach((m) => { if (m) { m.style.transition = ''; m.style.transform = ''; } });
+    ghosts.forEach((g) => { g.hidden = true; g.style.transform = ''; g.style.transition = ''; });
+    lb.style.transition = ''; lb.style.backgroundColor = ''; lb.classList.remove('is-pull');
+  };
+  let busy = false;
+  const commit = (dir) => {
+    busy = true; setX(dir > 0 ? -(innerWidth + GAP) : innerWidth + GAP, true);
+    setTimeout(() => {
+      opening = true; show(at + dir); opening = false;
+      resetSwipe(); busy = false;
+    }, 360);
+  };
   let tx = 0, ty = 0, sox = 0, soy = 0, pinch = 0, pz = 1, lastTap = 0, moved = false;
+  let mode = null, dx = 0, dy = 0, lx = 0, ly = 0, lt = 0, vx = 0, vy = 0;
   const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   lb.addEventListener('touchstart', (e) => {
-    moved = false;
+    moved = false; mode = null; dx = dy = vx = vy = 0;
+    if (busy) return;
     if (e.touches.length === 2) { pinch = dist(e.touches); pz = z; return; }
-    tx = e.touches[0].clientX; ty = e.touches[0].clientY; sox = ox; soy = oy;
+    tx = lx = e.touches[0].clientX; ty = ly = e.touches[0].clientY; lt = e.timeStamp; sox = ox; soy = oy;
+    if (z <= 1 && set.length > 1) { prepGhost(ghosts[0], set[(at - 1 + set.length) % set.length]); prepGhost(ghosts[1], set[(at + 1) % set.length]); setX(0, false); }
   }, { passive: true });
   lb.addEventListener('touchmove', (e) => {
-    if (img.hidden) return;
-    if (e.touches.length === 2 && pinch) { e.preventDefault(); img.style.transition = 'none'; z = Math.max(1, Math.min(zmax(), pz * dist(e.touches) / pinch)); if (z === 1) { ox = oy = 0; } clampPan(); applyZ(); moved = true; return; }
-    if (z > 1 && e.touches.length === 1) { e.preventDefault(); img.style.transition = 'none'; ox = sox + (e.touches[0].clientX - tx); oy = soy + (e.touches[0].clientY - ty); clampPan(); applyZ(); moved = true; }
+    if (busy) { e.preventDefault(); return; }
+    if (e.touches.length === 2 && pinch && !img.hidden) { e.preventDefault(); img.style.transition = 'none'; z = Math.max(1, Math.min(zmax(), pz * dist(e.touches) / pinch)); if (z === 1) { ox = oy = 0; } clampPan(); applyZ(); moved = true; return; }
+    if (e.touches.length !== 1) return;
+    const x = e.touches[0].clientX, y = e.touches[0].clientY;
+    if (z > 1 && !img.hidden) { e.preventDefault(); img.style.transition = 'none'; ox = sox + (x - tx); oy = soy + (y - ty); clampPan(); applyZ(); moved = true; return; }
+    dx = x - tx; dy = y - ty;
+    const dt = Math.max(1, e.timeStamp - lt); vx = (x - lx) / dt; vy = (y - ly) / dt; lx = x; ly = y; lt = e.timeStamp;
+    if (!mode && Math.hypot(dx, dy) > 8) mode = Math.abs(dx) > Math.abs(dy) ? 'x' : dy > 0 ? 'y' : 'none';
+    if (!mode || mode === 'none') return;
+    e.preventDefault(); moved = true;
+    if (mode === 'x') setX(set.length > 1 ? dx : dx * 0.25, false);
+    else setY(Math.max(0, dy), false);
   }, { passive: false });
   lb.addEventListener('touchend', (e) => {
+    if (busy) return;
     if (pinch && e.touches.length < 2) { pinch = 0; return; }
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    const tap = !moved && Math.abs(dx) < 12 && Math.abs(dy) < 12;
+    if (mode === 'x') {
+      mode = null;
+      const W = innerWidth;
+      if (set.length > 1 && (dx < -W * 0.2 || (vx < -0.35 && dx < -20))) commit(1);
+      else if (set.length > 1 && (dx > W * 0.2 || (vx > 0.35 && dx > 20))) commit(-1);
+      else { setX(0, true); setTimeout(() => { if (!busy) resetSwipe(); }, 380); }
+      return;
+    }
+    if (mode === 'y') {
+      mode = null;
+      if (dy > 120 || (vy > 0.5 && dy > 30)) { lb.style.transition = ''; close(true); }
+      else { setY(0, true); setTimeout(resetSwipe, 380); }
+      return;
+    }
+    const ex = e.changedTouches[0].clientX - tx, ey = e.changedTouches[0].clientY - ty;
+    const tap = !moved && Math.abs(ex) < 12 && Math.abs(ey) < 12;
     const now = Date.now();
     // double tap: zoom in where you tapped, double tap again: back to normal size
     if (tap && !img.hidden && now - lastTap < 320) {
@@ -404,9 +469,6 @@ if (lb) {
       return;
     }
     if (tap) lastTap = now;
-    if (z > 1 || moved) return;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(at + (dx < 0 ? 1 : -1)); return; }
-    if (dy > 90) { close(); return; }
   }, { passive: true });
 }
 
