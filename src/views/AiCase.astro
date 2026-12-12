@@ -38,6 +38,18 @@ const others = ai.filter((o) => o.slug !== c.slug);
     </div>
   </section>
 
+  {c.galleryFirst && (
+  <section class="block vc-gal">
+    <div class="block__head reveal"><h2 class="h2">{c.galleryTitle}</h2><p class="mono muted">({pad(c.gallery.length)}) {c.gallerySub}</p></div>
+    <div class="vc-gal__grid">
+      {c.gallery.map((s, i) => { const p = m(s); return (
+        <figure class={`vc-g vc-g--${i} reveal`} style={`--i:${i % 3}`}><img src={p.src} data-full={p.full} width={p.w} height={p.h} alt={`${c.title} - ${c.galleryTitle} ${i + 1}`} loading="lazy" decoding="async" draggable="false" data-zoom /></figure>
+      ); })}
+      <p class="vc-quote reveal" set:html={c.quote} />
+    </div>
+  </section>
+  )}
+
   <section class="block vc-col">
     <div class="block__head reveal"><h2 class="h2">{c.collectionTitle}</h2><p class="mono muted">{c.collectionSub}</p></div>
     <div class={`vc-col__grid${c.collection.length > 3 ? ' vc-col__grid--4' : ''}`}>
@@ -64,6 +76,7 @@ const others = ai.filter((o) => o.slug !== c.slug);
   </section>
   )}
 
+  {!c.galleryFirst && (
   <section class="block vc-gal">
     <div class="block__head reveal"><h2 class="h2">{c.galleryTitle}</h2><p class="mono muted">({pad(c.gallery.length)}) {c.gallerySub}</p></div>
     <div class="vc-gal__grid">
@@ -73,6 +86,7 @@ const others = ai.filter((o) => o.slug !== c.slug);
       <p class="vc-quote reveal" set:html={c.quote} />
     </div>
   </section>
+  )}
 
   {c.details && (
   <section class="block vc-det">

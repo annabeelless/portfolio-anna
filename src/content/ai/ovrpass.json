@@ -5,6 +5,7 @@
   "year": "2026",
   "order": 2,
   "markStyle": "sans",
+  "galleryFirst": true,
   "cover": "/img/ai/ovrpass/ovrpass-shoot-01-squat.webp",
   "hero": "/img/ai/ovrpass/ovrpass-shoot-05-garage.webp",
   "meta": [
