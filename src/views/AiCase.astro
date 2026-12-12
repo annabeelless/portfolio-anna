@@ -18,7 +18,7 @@ const others = ai.filter((o) => o.slug !== c.slug);
     <figure class="vc-hero__img" data-load style="--d:.1s"><img src={hero.full} width={hero.w} height={hero.h} alt={alt(c.hero)} fetchpriority="high" decoding="async" data-zoom /></figure>
     <div class="vc-hero__txt">
       <p class="mono muted" data-load style="--d:.08s">[ {X.caseTag} - {c.category} - {c.year} ]</p>
-      <h1 class="vc-mark" data-load style="--d:.18s">{c.title}</h1>
+      <h1 class={`vc-mark${c.markStyle === 'sans' ? ' vc-mark--sans' : ''}`} data-load style="--d:.18s">{c.title}</h1>
       <p class="vc-sub" data-load style="--d:.3s"><em>{c.subtitle}</em></p>
     </div>
   </section>
@@ -40,7 +40,7 @@ const others = ai.filter((o) => o.slug !== c.slug);
 
   <section class="block vc-col">
     <div class="block__head reveal"><h2 class="h2">{c.collectionTitle}</h2><p class="mono muted">{c.collectionSub}</p></div>
-    <div class="vc-col__grid">
+    <div class={`vc-col__grid${c.collection.length > 3 ? ' vc-col__grid--4' : ''}`}>
       {c.collection.map((it, i) => { const p = m(it.image); return (
         <figure class="reveal" style={`--i:${i}`}>
           <div class="vc-frame"><img src={p.src} data-full={p.full} width={p.w} height={p.h} alt={`${c.title} - ${it.name}`} loading="lazy" decoding="async" draggable="false" data-zoom /></div>
@@ -49,6 +49,20 @@ const others = ai.filter((o) => o.slug !== c.slug);
       ); })}
     </div>
   </section>
+
+  {c.models && (
+  <section class="block vc-cast">
+    <div class="block__head reveal"><h2 class="h2">{c.modelsTitle}</h2><p class="mono muted">{c.modelsSub}</p></div>
+    <div class="vc-cast__grid">
+      {c.models.map((it, i) => { const p = m(it.image); return (
+        <figure class="reveal" style={`--i:${i}`}>
+          <div class="vc-cast__frame"><img src={p.src} data-full={p.full} width={p.w} height={p.h} alt={`${c.title} - ${it.name}`} loading="lazy" decoding="async" draggable="false" data-zoom /></div>
+          <figcaption><b>{it.name}</b><span class="mono muted">{it.spec}</span></figcaption>
+        </figure>
+      ); })}
+    </div>
+  </section>
+  )}
 
   <section class="block vc-gal">
     <div class="block__head reveal"><h2 class="h2">{c.galleryTitle}</h2><p class="mono muted">({pad(c.gallery.length)}) {c.gallerySub}</p></div>
@@ -60,6 +74,17 @@ const others = ai.filter((o) => o.slug !== c.slug);
     </div>
   </section>
 
+  {c.details && (
+  <section class="block vc-det">
+    <div class="block__head reveal"><h2 class="h2">{c.detailsTitle}</h2><p class="mono muted">({pad(c.details.length)}) {c.detailsSub}</p></div>
+    <div class="vc-det__grid">
+      {c.details.map((s, i) => { const p = m(s); return (
+        <figure class="vc-frame reveal" style={`--i:${i}`}><img src={p.src} data-full={p.full} width={p.w} height={p.h} alt={`${c.title} - ${c.detailsTitle} ${i + 1}`} loading="lazy" decoding="async" draggable="false" data-zoom /></figure>
+      ); })}
+    </div>
+  </section>
+  )}
+
   <section class="block vc-proc">
     <div class="block__head reveal"><h2 class="h2">{c.processTitle}</h2><p class="mono muted">({pad(c.process.length)})</p></div>
     <ol class="vc-steps">{c.process.map((s, i) => <li class="reveal" style={`--i:${i}`}><span class="mono muted">({pad(i + 1)})</span><b>{s.title}</b><p>{s.text}</p></li>)}</ol>
@@ -68,6 +93,7 @@ const others = ai.filter((o) => o.slug !== c.slug);
 
   <section class="vc-end">
     <a class="vc-end__link reveal" href={go('ai-content.html')}><span class="mono muted">{others.length ? X.works : X.back}</span><span class="vc-end__t">← {X.back}</span></a>
+    {others.length > 0 && <ul class="vc-end__more reveal">{others.map((o) => <li><a href={go(`ai/${o.slug}.html`)}><span class="mono muted">{o.category}</span><b>{o.title}</b></a></li>)}</ul>}
     <ul class="vc-end__soon mono muted reveal">{X.upcoming.map((x) => <li>{x} - {X.soon}</li>)}</ul>
   </section>
 </div>

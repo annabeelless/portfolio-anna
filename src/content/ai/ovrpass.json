@@ -1,0 +1,78 @@
+{
+  "title": "OVRPASS",
+  "subtitle": "Streetwear - AI campaign",
+  "category": "AI photoshoot",
+  "year": "2026",
+  "order": 2,
+  "markStyle": "sans",
+  "cover": "/img/ai/ovrpass/ovrpass-shoot-01-squat.webp",
+  "hero": "/img/ai/ovrpass/ovrpass-shoot-05-garage.webp",
+  "meta": [
+    { "label": "Brand", "value": "OVRPASS - a fictional streetwear label" },
+    { "label": "Format", "value": "AI campaign - 12 product sheets, 2 models, 10 frames" },
+    { "label": "My role", "value": "Brand concept, capsule design, art direction, AI production, grading" },
+    { "label": "Tools", "value": "Higgsfield - Recraft V4.1, GPT Image 2.6, Seedream 5.5" }
+  ],
+  "statement": "Concrete, asphalt and chrome - a capsule built for the city under the bridge.",
+  "concept": "OVRPASS is a streetwear label I invented for this case, named after the concrete flyovers it lives under. The capsule mixes worn leather, raw patchwork denim and heavy silver hardware. The shoot was built like a real production: product sheets first, then a casting of two models, then the campaign itself - every frame dressed from the sheets, so each piece looks the same from card to street.",
+  "paletteTitle": "Palette",
+  "palette": [
+    { "name": "Asphalt", "hex": "#2b2b2a" },
+    { "name": "Concrete", "hex": "#9a958d" },
+    { "name": "Cracked leather", "hex": "#5d5d5b" },
+    { "name": "Raw denim", "hex": "#3d5a80" },
+    { "name": "Chrome", "hex": "#d9dadb" }
+  ],
+  "collectionTitle": "The capsule",
+  "collectionSub": "Product sheets - 12 pieces",
+  "collection": [
+    { "name": "Cracked bomber", "spec": "Washed grey leather - striped rib", "image": "/img/ai/ovrpass/ovrpass-card-01-bomber.webp" },
+    { "name": "Moto jacket", "spec": "Worn black leather - chevron patches", "image": "/img/ai/ovrpass/ovrpass-card-02-moto.webp" },
+    { "name": "Funnel jacket", "spec": "Glossy brown leather - high collar", "image": "/img/ai/ovrpass/ovrpass-card-03-leather.webp" },
+    { "name": "Waffle hoodie", "spec": "Navy waffle knit - arch patch", "image": "/img/ai/ovrpass/ovrpass-card-04-hoodie.webp" },
+    { "name": "Tank and corset", "spec": "Rib knit - patchwork denim with buckles", "image": "/img/ai/ovrpass/ovrpass-card-05-tops.webp" },
+    { "name": "Jorts and jeans", "spec": "Black denim - patchwork with grommets", "image": "/img/ai/ovrpass/ovrpass-card-06-denim.webp" },
+    { "name": "Leather cargo", "spec": "Wide leg - silver chain belt", "image": "/img/ai/ovrpass/ovrpass-card-07-cargo.webp" },
+    { "name": "Slouch boots", "spec": "Grey croc-embossed - block heel", "image": "/img/ai/ovrpass/ovrpass-card-08-boots.webp" },
+    { "name": "Platform boots", "spec": "Matte leather - lug sole", "image": "/img/ai/ovrpass/ovrpass-card-09-combat.webp" },
+    { "name": "Skate and Mary Jane", "spec": "Suede and gum - patent kitten heel", "image": "/img/ai/ovrpass/ovrpass-card-10-shoes.webp" },
+    { "name": "Cap and beanie", "spec": "Washed cotton - chunky rib", "image": "/img/ai/ovrpass/ovrpass-card-11-headwear.webp" },
+    { "name": "Hardware", "spec": "Shield shades - silver rings and chains", "image": "/img/ai/ovrpass/ovrpass-card-12-accessories.webp" }
+  ],
+  "modelsTitle": "Casting",
+  "modelsSub": "Two faces for the whole campaign",
+  "models": [
+    { "name": "Model 01", "spec": "Front - profile - full length", "image": "/img/ai/ovrpass/ovrpass-model-01-woman.webp" },
+    { "name": "Model 02", "spec": "Front - profile - full length", "image": "/img/ai/ovrpass/ovrpass-model-02-man.webp" }
+  ],
+  "galleryTitle": "Campaign",
+  "gallerySub": "Parking decks, flyovers, studio",
+  "gallery": [
+    "/img/ai/ovrpass/ovrpass-shoot-01-squat.webp",
+    "/img/ai/ovrpass/ovrpass-shoot-02-studio.webp",
+    "/img/ai/ovrpass/ovrpass-shoot-03-stairs.webp",
+    "/img/ai/ovrpass/ovrpass-shoot-04-hands.webp",
+    "/img/ai/ovrpass/ovrpass-shoot-06-beanie.webp"
+  ],
+  "quote": "Made for the city <em>under the bridge.</em>",
+  "detailsTitle": "Details",
+  "detailsSub": "Hardware, texture, fit",
+  "details": [
+    "/img/ai/ovrpass/ovrpass-detail-01-corset.webp",
+    "/img/ai/ovrpass/ovrpass-detail-03-chain.webp",
+    "/img/ai/ovrpass/ovrpass-detail-02-collar.webp",
+    "/img/ai/ovrpass/ovrpass-detail-04-boots.webp"
+  ],
+  "processTitle": "How it was made",
+  "process": [
+    { "title": "Brand and capsule", "text": "Name, references and a 14-piece capsule: outerwear, denim, shoes, headwear and silver hardware." },
+    { "title": "Product sheets", "text": "Every piece drawn as a catalog sheet: front, back and close-ups of fabric and hardware." },
+    { "title": "Casting", "text": "Two model cards with front, profile and full length, so the faces stay the same in every frame." },
+    { "title": "Shoot and grading", "text": "Each frame dressed from the sheets and cast cards, then graded with a light film curve and grain." }
+  ],
+  "stats": [
+    { "value": "12", "label": "product sheets" },
+    { "value": "2", "label": "models" },
+    { "value": "10", "label": "final frames" }
+  ]
+}
