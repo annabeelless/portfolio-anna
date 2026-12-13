@@ -5,7 +5,6 @@
   "year": "2026",
   "order": 2,
   "markStyle": "sans",
-  "galleryFirst": true,
   "cover": "/img/ai/ovrpass/ovrpass-shoot-01-squat.webp",
   "hero": "/img/ai/ovrpass/ovrpass-shoot-05-garage.webp",
   "meta": [
@@ -146,19 +145,15 @@
   "galleryTitle": "Campaign",
   "gallerySub": "Parking decks, flyovers, studio",
   "gallery": [
-    "/img/ai/ovrpass/ovrpass-shoot-01-squat.webp",
     "/img/ai/ovrpass/ovrpass-shoot-02-studio.webp",
     "/img/ai/ovrpass/ovrpass-shoot-03-stairs.webp",
-    "/img/ai/ovrpass/ovrpass-shoot-04-hands.webp",
-    "/img/ai/ovrpass/ovrpass-shoot-06-beanie.webp"
+    "/img/ai/ovrpass/ovrpass-shoot-04-hands.webp"
   ],
   "quote": "Made for the city <em>under the bridge.</em>",
   "detailsTitle": "Details",
   "detailsSub": "Hardware, texture, fit",
   "details": [
-    "/img/ai/ovrpass/ovrpass-detail-01-corset.webp",
     "/img/ai/ovrpass/ovrpass-detail-03-chain.webp",
-    "/img/ai/ovrpass/ovrpass-detail-02-collar.webp",
     "/img/ai/ovrpass/ovrpass-detail-04-boots.webp"
   ],
   "processTitle": "What was done",
@@ -224,5 +219,61 @@
       "4 detail shots",
       "Film grade for the whole series"
     ]
-  }
+  },
+  "flow": [
+    "story:0",
+    "concept",
+    "gallery",
+    "story:1",
+    "collection",
+    "story:2",
+    "models",
+    "story:3",
+    "details",
+    "story:4",
+    "stats"
+  ],
+  "story": [
+    {
+      "kicker": "(01) Request",
+      "title": "One capsule from product card to street",
+      "text": "Build a full launch package for a streetwear capsule: a product catalog, casting and an advertising campaign - where every piece looks the same from the product sheet to the street frame.",
+      "image": "/img/ai/ovrpass/ovrpass-shoot-01-squat.webp",
+      "side": "right"
+    },
+    {
+      "kicker": "(02) Solution",
+      "title": "Built like a real production",
+      "text": "I ran it like a real production: product sheets first, then model cards, then a shoot generated from those references, finished with a light film grade.",
+      "steps": true,
+      "image": "/img/ai/ovrpass/ovrpass-detail-02-collar.webp",
+      "side": "left"
+    },
+    {
+      "kicker": "(03) Challenges",
+      "title": "Clothes that do not drift",
+      "challenges": [
+        0,
+        2
+      ],
+      "image": "/img/ai/ovrpass/ovrpass-shoot-06-beanie.webp",
+      "side": "right"
+    },
+    {
+      "kicker": "(04) Challenges",
+      "title": "Same faces, one grade",
+      "challenges": [
+        1,
+        3
+      ],
+      "image": "/img/ai/ovrpass/ovrpass-detail-01-corset.webp",
+      "side": "left"
+    },
+    {
+      "kicker": "(05) Result",
+      "title": "A full launch package",
+      "text": "A complete visual package for a capsule launch: catalog, casting and campaign in one style. The clothes match from card to street, so all materials work together across the website, social media and ads.",
+      "result": true
+    }
+  ]
 }

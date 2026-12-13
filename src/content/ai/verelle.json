@@ -84,13 +84,7 @@
   ],
   "galleryTitle": "Campaign",
   "gallerySub": "Close-ups to medium shots",
-  "gallery": [
-    "/img/ai/verelle/verelle-03-ear-stud.webp",
-    "/img/ai/verelle/verelle-04-neck-pendant.webp",
-    "/img/ai/verelle/verelle-06-portrait.webp",
-    "/img/ai/verelle/verelle-07-back.webp",
-    "/img/ai/verelle/verelle-09-floor.webp"
-  ],
+  "gallery": [],
   "quote": "Light finds <em>what matters.</em>",
   "processTitle": "What was done",
   "process": [
@@ -154,5 +148,61 @@
       "Visual system: light scheme, palette, brand character",
       "Text concept and brand line"
     ]
-  }
+  },
+  "flow": [
+    "story:0",
+    "concept",
+    "collection",
+    "story:1",
+    "story:2",
+    "quote",
+    "story:3",
+    "story:4",
+    "stats"
+  ],
+  "story": [
+    {
+      "kicker": "(01) Request",
+      "title": "A premium campaign without a set",
+      "text": "Show how a fine jewelry brand can get a full advertising campaign without a studio, photographer, model or physical samples - frames that hold up next to a premium shoot, from macro to portrait.",
+      "image": "/img/ai/verelle/verelle-06-portrait.webp",
+      "side": "right"
+    },
+    {
+      "kicker": "(02) Solution",
+      "title": "One beam of light as a system",
+      "text": "I created the brand and a three-piece collection, built the visual system around a single beam of light, and produced the shoot in AI - checking every frame for physics and anatomy the way a set would.",
+      "steps": true,
+      "image": "/img/ai/verelle/verelle-03-ear-stud.webp",
+      "side": "left"
+    },
+    {
+      "kicker": "(03) Challenges",
+      "title": "Less form, more value",
+      "challenges": [
+        0,
+        1
+      ],
+      "image": "/img/ai/verelle/verelle-09-floor.webp",
+      "side": "right"
+    },
+    {
+      "kicker": "(04) Challenges",
+      "title": "Checked like a real shoot",
+      "challenges": [
+        2,
+        3
+      ],
+      "image": "/img/ai/verelle/verelle-04-neck-pendant.webp",
+      "side": "left"
+    },
+    {
+      "kicker": "(05) Result",
+      "title": "A campaign ready for launch",
+      "text": "A ready-to-launch visual campaign that covers the website, social media and ads - produced without studio rental, a photographer, a model, retouching or sample production.",
+      "result": true,
+      "image": "/img/ai/verelle/verelle-07-back.webp",
+      "side": "right"
+    }
+  ]
 }
