@@ -24,6 +24,20 @@
       "value": "Higgsfield - Recraft V4.1, Seedream 5.5"
     }
   ],
+  "brief": [
+    {
+      "label": "Request",
+      "text": "Show how a fine jewelry brand can get a full advertising campaign without a studio, photographer, model or physical samples - frames that hold up next to a premium shoot, from macro to portrait."
+    },
+    {
+      "label": "Solution",
+      "text": "I created the brand and a three-piece collection, built the visual system around a single beam of light, and produced the shoot in AI - checking every frame for physics and anatomy the way a set would."
+    },
+    {
+      "label": "Result",
+      "text": "9 finished frames for the website, social media and ads: product shots, macro on the model and portraits. One light, one palette, one model - the campaign reads as a single shoot."
+    }
+  ],
   "statement": "One beam of light in a dark room - and one stone that catches it.",
   "concept": "VERELLE is a fine jewelry house I invented for this case: thin 18k gold, one round brilliant, nothing extra. The whole campaign rests on a single idea - a narrow shaft of warm light that finds the jewel in the dark. Macro, portrait and still life share the same light, palette and film grain, so nine frames read as one shoot.",
   "paletteTitle": "Palette",
@@ -78,7 +92,7 @@
     "/img/ai/verelle/verelle-09-floor.webp"
   ],
   "quote": "Light finds <em>what matters.</em>",
-  "processTitle": "How it was made",
+  "processTitle": "What was done",
   "process": [
     {
       "title": "Brand and mood",
@@ -110,5 +124,35 @@
       "value": "3",
       "label": "directions tested"
     }
-  ]
+  ],
+  "challengesTitle": "Challenges and solutions",
+  "challengesSub": "What AI got wrong - and how it was fixed",
+  "challenges": [
+    {
+      "problem": "The first sculptural pieces looked cheap and unstable from frame to frame.",
+      "solution": "Switched to a minimal line: three essentials around one stone. Simple forms hold their shape and read as more expensive."
+    },
+    {
+      "problem": "Water reflections came out artificial and distracted from the jewelry.",
+      "solution": "Dropped water for a dark studio and one narrow beam - fewer distortions, stronger contrast on the metal."
+    },
+    {
+      "problem": "Product close-ups looked obviously generated.",
+      "solution": "Rebuilt the details in Recraft with a focus on metal texture and real contact shadows."
+    },
+    {
+      "problem": "Physics errors: a ring standing on its edge, a chain splitting into two from one strand.",
+      "solution": "Each frame was reviewed like a real shoot: rings lie flat, chains hang under their weight and run as two strands all the way."
+    }
+  ],
+  "resultTitle": "Result",
+  "result": {
+    "text": "A ready-to-launch visual campaign that covers the website, social media and ads - produced without studio rental, a photographer, a model, retouching or sample production.",
+    "deliverables": [
+      "3 product shots for the catalog and product pages",
+      "6 frames on the model - from macro to medium shots",
+      "Visual system: light scheme, palette, brand character",
+      "Text concept and brand line"
+    ]
+  }
 }

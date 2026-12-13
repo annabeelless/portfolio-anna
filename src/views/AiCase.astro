@@ -27,6 +27,12 @@ const others = ai.filter((o) => o.slug !== c.slug);
     {c.meta.map((x, i) => <div class="reveal" style={`--i:${i}`}><span class="mono muted">{x.label}</span><p>{x.value}</p></div>)}
   </section>
 
+  {c.brief && (
+  <section class="vc-brief">
+    {c.brief.map((b, i) => <div class="reveal" style={`--i:${i}`}><span class="mono muted">({pad(i + 1)}) {b.label}</span><p>{b.text}</p></div>)}
+  </section>
+  )}
+
   <section class="vc-concept">
     <p class="vc-statement reveal">{c.statement}</p>
     <div class="vc-concept__side">
@@ -102,6 +108,31 @@ const others = ai.filter((o) => o.slug !== c.slug);
   <section class="block vc-proc">
     <div class="block__head reveal"><h2 class="h2">{c.processTitle}</h2><p class="mono muted">({pad(c.process.length)})</p></div>
     <ol class="vc-steps">{c.process.map((s, i) => <li class="reveal" style={`--i:${i}`}><span class="mono muted">({pad(i + 1)})</span><b>{s.title}</b><p>{s.text}</p></li>)}</ol>
+  </section>
+
+  {c.challenges && (
+  <section class="block vc-ch">
+    <div class="block__head reveal"><h2 class="h2">{c.challengesTitle}</h2><p class="mono muted">{c.challengesSub}</p></div>
+    <ol class="vc-ch__list">
+      {c.challenges.map((x, i) => (
+        <li class="reveal" style={`--i:${i % 2}`}>
+          <span class="mono muted">({pad(i + 1)})</span>
+          <p class="vc-ch__p"><span class="mono muted">{X.problem}</span>{x.problem}</p>
+          <p class="vc-ch__s"><span class="mono muted">{X.solution}</span>{x.solution}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  )}
+
+  <section class="block vc-res">
+    <div class="block__head reveal"><h2 class="h2">{c.resultTitle || X.result}</h2><p class="mono muted">{c.year}</p></div>
+    {c.result && (
+    <div class="vc-res__top">
+      <p class="vc-res__lead reveal">{c.result.text}</p>
+      <ul class="vc-res__list reveal">{c.result.deliverables.map((d) => <li>{d}</li>)}</ul>
+    </div>
+    )}
     <div class="vc-stats">{c.stats.map((s, i) => <div class="reveal" style={`--i:${i}`}><b>{s.value}</b><span class="mono muted">{s.label}</span></div>)}</div>
   </section>
 
