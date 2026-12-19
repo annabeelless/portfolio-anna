@@ -17,7 +17,9 @@ for (const f of files) {
     const m = await sharp(f).metadata();
     const key = '/' + path.relative('public', f).split(path.sep).join('/');
     const entry = { w: m.width, h: m.height };
-    if (Math.max(m.width, m.height) > MAX * 1.15) {
+    // AI shoots are shown at full quality: no downscaled preview
+    const full = key.startsWith('/img/ai/');
+    if (!full && Math.max(m.width, m.height) > MAX * 1.15) {
       const t = f.replace(/\.(jpe?g|png|webp)$/i, `-t${MAX}.webp`);
       if (!fs.existsSync(t) || fs.statSync(t).mtimeMs < fs.statSync(f).mtimeMs) {
         await sharp(f).rotate().resize({ width: m.width >= m.height ? MAX : undefined, height: m.height > m.width ? MAX : undefined }).webp({ quality: 82 }).toFile(t);
