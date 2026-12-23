@@ -515,7 +515,7 @@ body{background:transparent}
 .ix__list{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.14)}
 .ix__item{border-top:1px solid rgba(255,255,255,.14);transition:opacity .5s var(--ease)}
 .ix__row{position:relative;display:grid;grid-template-columns:72px 1fr minmax(180px,auto) 70px;align-items:center;gap:24px;padding:clamp(16px,2.2vw,30px) 0;color:var(--fg)}
-.ix__name{font-size:clamp(52px,9vw,150px);font-weight:500;letter-spacing:-.02em;line-height:.84;text-transform:uppercase;padding-right:.06em;transition:transform .6s var(--ease)}
+.ix__name{font-size:clamp(52px,9vw,150px);font-weight:500;letter-spacing:-.05em;line-height:.84;text-transform:uppercase;padding-right:.06em;transition:transform .6s var(--ease)}
 .ix__meta{display:grid;gap:8px;text-align:right;font-size:16px}
 .ix__tags{font-size:12px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
 .ix__thumb{display:none}
@@ -1099,3 +1099,4 @@ html,body{overflow-x:clip}
   .vc-split__steps{grid-template-columns:1fr}
   .vc-gal__grid--n3{grid-template-columns:1fr}
 }
+.hero__mark .ch{letter-spacing:-.05em}
