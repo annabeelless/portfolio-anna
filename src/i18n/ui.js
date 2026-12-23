@@ -5,7 +5,7 @@ const en = {
   htmlLang: 'en',
   nav: { projects: 'Projects', ai: 'AI content', services: 'Services', about: 'About', contacts: 'Contacts', menu: 'Menu', close: 'Close' },
   langLabel: 'Language',
-  footer: { title: 'Contacts', sub: "Let's work together", cta: 'Let\'s make your brand <em>impossible to scroll past</em>', rights: 'all rights reserved' },
+  footer: { title: 'Contacts', sub: "Let's work together", cta: 'Got a project? <em>Let\'s talk</em>', rights: 'all rights reserved' },
   home: {
     projects: 'Projects', projectsSub: 'Selected work - new cases are coming',
     emptyTitle: 'Projects are <em>uploading</em>', emptyText: 'New cases in this category are on their way - check back soon',
@@ -55,7 +55,7 @@ const ru = {
   htmlLang: 'ru',
   nav: { projects: 'Проекты', ai: 'AI-контент', services: 'Услуги', about: 'Обо мне', contacts: 'Контакты', menu: 'Меню', close: 'Закрыть' },
   langLabel: 'Язык',
-  footer: { title: 'Контакты', sub: 'Давайте работать вместе', cta: 'Сделаем ваш бренд таким, <em>что мимо не пролистать</em>', rights: 'все права защищены' },
+  footer: { title: 'Контакты', sub: 'Давайте работать вместе', cta: 'Есть задача? <em>Давайте обсудим</em>', rights: 'все права защищены' },
   home: {
     projects: 'Проекты', projectsSub: 'Избранные работы - новые кейсы уже в пути',
     emptyTitle: 'Проекты <em>загружаются</em>', emptyText: 'Новые кейсы в этой категории скоро появятся - загляните позже',
