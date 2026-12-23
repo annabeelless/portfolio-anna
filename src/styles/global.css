@@ -1100,3 +1100,4 @@ html,body{overflow-x:clip}
   .vc-gal__grid--n3{grid-template-columns:1fr}
 }
 .hero__mark .ch{letter-spacing:-.05em}
+.footer__title{max-width:none;padding-bottom:.12em}.footer__title em{display:block;white-space:nowrap;font-size:.62em;margin-top:.25em;line-height:1.1;letter-spacing:-.01em}
